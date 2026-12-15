@@ -37,14 +37,8 @@ h1 em{font-weight:400}
 .stage #portrait{width:75%;aspect-ratio:1;object-fit:cover;display:block;border-radius:50%;box-shadow:0 0 0 7px var(--card),0 0 0 8px var(--line),var(--shadow);margin-bottom:5%}
 .stage .orbit{position:absolute;width:91%;inset:0;margin:auto;bottom:5%;color:var(--blue);z-index:-1}
 .stage .loc{position:absolute;left:21px;top:17px;font:11px monospace;letter-spacing:1px;color:var(--muted)}
-.switch{position:absolute;bottom:16px;display:flex;align-items:center;padding:4px;background:var(--card);border-radius:30px;box-shadow:0 5px 25px #0e254435;border:1px solid var(--line)}
-.switch button{border-radius:24px;padding:9px 16px;font:bold 13px Arial;color:var(--muted)}
-.switch [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.stage:has(#pier:not([hidden])){background:#08172c}
-#pier{width:100%;height:100%;position:absolute;top:0;left:0}
-.rot{position:absolute;left:7%;top:9%;width:86%;height:78%}
-#pier label{position:absolute;color:#a1f7e5;left:20px;top:16px;letter-spacing:1px;font:11px monospace}
-#pier input{accent-color:#83edda;position:absolute;bottom:76px;width:54%;left:23%;cursor:ew-resize}
+.profile-stage figcaption{position:absolute;left:24px;right:24px;bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 15px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px);box-shadow:var(--shadow)}
+.profile-stage figcaption strong{font-size:13px;letter-spacing:-.1px}.profile-stage figcaption span{color:var(--muted);font:10px/1.3 monospace;text-transform:uppercase;letter-spacing:.8px;white-space:nowrap}
 main>.facts{padding:24px 28px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
 main>.facts>div+div{padding-left:24px;border-left:1px solid var(--line)}
 main>.facts small{display:block;margin-bottom:5px;font-size:11px}
@@ -79,8 +73,8 @@ main>.facts small{display:block;margin-bottom:5px;font-size:11px}
 #neighbors div{text-transform:capitalize}
 #colourLab h3{margin-top:15px}
 #colourLab canvas{max-width:100%;max-height:140px;border-radius:10px}
-@media(max-width:1030px){nav.open a[aria-current]:after{display:none}.hero h1{font-size:9vw}.hero .buttons>.btn{padding:10px 12px}.facts b{font-size:16px}.stage .loc{font-size:10px;top:14px;left:15px}.switch{bottom:9px}.switch button{padding:9px 11px}.hero .k{font-size:10px}.hero{grid-template-columns:53% 44%;gap:3%}}
+@media(max-width:1030px){nav.open a[aria-current]:after{display:none}.hero h1{font-size:9vw}.hero .buttons>.btn{padding:10px 12px}.facts b{font-size:16px}.stage .loc{font-size:10px;top:14px;left:15px}.hero .k{font-size:10px}.hero{grid-template-columns:53% 44%;gap:3%}.profile-stage figcaption{left:15px;right:15px;bottom:12px}}
 @media(max-width:800px){.hero .buttons{gap:8px}.hero .buttons>.btn{font-size:13px}.card h3,.card p,.card .labels{margin-inline:5px}.cards{gap:18px}.hero .k{letter-spacing:.5px}main>.facts{padding:18px;gap:10px}main>.facts>div+div{padding-left:13px}}
-@media(max-width:680px){.hero{grid-template-columns:1fr;padding:34px 0;gap:28px}.hero h1{font-size:min(17vw,86px)}.hero p{margin-top:16px;font-size:17px}.hero .buttons{margin-top:20px}.stage{width:min(100%,410px);margin:auto}.stage .loc{left:16px;top:15px}.hero .buttons>.btn{padding:9px 11px}.hero .buttons>.btn:first-child{width:100%}.hero .buttons>.btn:not(:first-child){flex:1}.hero .k{margin-bottom:14px}main>.facts>div:nth-child(2){border:none;padding:0}main>.facts>div:first-child{border-bottom:1px solid var(--line);padding-bottom:14px}main>.facts small{font-size:10px}header{gap:8px}.brand{gap:8px}.brand img{width:32px}.card h3{margin-top:14px}.card{padding:10px 10px 17px}.card .art small{top:8px;left:8px;font-size:9px}#filters{gap:6px}#filters button{padding:7px 10px;font-size:12px}.switch{bottom:14px}.card .chip{padding:4px 9px}.stage .orbit{bottom:7%}}
-@media(max-width:390px){.brand{font-size:14px}.brand img{width:27px}#menu{padding:9px 12px}#tone{height:35px;width:35px}.stage .loc{font-size:9px}#pier label{font-size:10px}.cards{gap:20px}}
+@media(max-width:680px){.hero{grid-template-columns:1fr;padding:34px 0;gap:28px}.hero h1{font-size:min(17vw,86px)}.hero p{margin-top:16px;font-size:17px}.hero .buttons{margin-top:20px}.stage{width:min(100%,410px);margin:auto}.stage .loc{left:16px;top:15px}.hero .buttons>.btn{padding:9px 11px}.hero .buttons>.btn:first-child{width:100%}.hero .buttons>.btn:not(:first-child){flex:1}.hero .k{margin-bottom:14px}main>.facts>div:nth-child(2){border:none;padding:0}main>.facts>div:first-child{border-bottom:1px solid var(--line);padding-bottom:14px}main>.facts small{font-size:10px}header{gap:8px}.brand{gap:8px}.brand img{width:32px}.card h3{margin-top:14px}.card{padding:10px 10px 17px}.card .art small{top:8px;left:8px;font-size:9px}#filters{gap:6px}#filters button{padding:7px 10px;font-size:12px}.card .chip{padding:4px 9px}.stage .orbit{bottom:7%}}
+@media(max-width:390px){.brand{font-size:14px}.brand img{width:27px}#menu{padding:9px 12px}#tone{height:35px;width:35px}.stage .loc{font-size:9px}.cards{gap:20px}.profile-stage figcaption{padding:10px 12px}.profile-stage figcaption strong{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.card:hover,.btn:hover,.card:hover svg{transform:none}}

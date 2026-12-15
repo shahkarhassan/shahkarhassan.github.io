@@ -18,6 +18,10 @@ The solver selects the count with minimum squared RGB error. Each CUDA thread so
 
 Run in this directory. The programs overwrite their generated outputs.
 
+    make test-cpu
+
+Equivalent manual commands:
+
     g++ -x c++ -std=c++17 -O2 -Wall -Wextra fit.cu -o fit
     ./fit
     python3 preview.py
@@ -37,6 +41,11 @@ The C++ checks cover empty space, a known attenuation value, every feasible coun
 Use an NVIDIA GPU and compatible CUDA toolkit.
 
     nvcc -std=c++17 -O2 fit.cu -o fit_gpu
+    ./fit_gpu
+
+or:
+
+    make cuda
     ./fit_gpu
 
 The GPU build first runs the CPU reference. It checks every GPU loss and recomputes the loss of each GPU-selected count on the host with an absolute tolerance of 1e-6. Alternate counts near ties are reported.

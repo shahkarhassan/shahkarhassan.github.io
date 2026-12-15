@@ -37,42 +37,4 @@ const images=["assets/scan0.png", "assets/scan1.png", "assets/scan2.png", "asset
  try{night=localStorage.getItem('sh-tone')==='night'}catch{}
  theme(night)
  tone.onclick=()=>{night=!night;theme(night);try{localStorage.setItem('sh-tone',night?'night':'day')}catch{}}
- if(!$('pier'))return
- const controls=[...document.querySelectorAll('.switch button')]
- controls.forEach((b,i)=>b.onclick=()=>{
-  controls.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
-  $('portrait').hidden=!!i
-  $('pier').hidden=!i
-  document.querySelector('.loc').hidden=!!i
-  if(i)render()
- })
- const ctx=$('model').getContext('2d')
- function render(){
-  const phi=Number($('rotation').value)*Math.PI/180
-  const turn=(x,y,z)=>[300+1.15*(Math.cos(phi)*x-Math.sin(phi)*y),229+z+.35*(Math.sin(phi)*x+Math.cos(phi)*y)]
-  ctx.clearRect(0,0,600,480)
-  function line(a,b,col,w){
-    ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineWidth=w;ctx.strokeStyle=col;ctx.stroke()
-  }
-  for(let z=-131;z<=131;z+=13){
-    for(let i=0;i<120;i++){
-      const t=i*Math.PI/60
-      const [x,y]=turn(147*Math.cos(t),147*Math.sin(t),z)
-      ctx.fillStyle=Math.sin(phi+t)>0?'#84cfffaa':'#527dd95c'
-      ctx.fillRect(x,y,2.4,2.4)
-    }
-  }
-  for(let i=0;i<8;i++){
-   const t=i*Math.PI/4,x=113*Math.cos(t),y=113*Math.sin(t)
-   line(turn(x,y,-130),turn(x,y,130),'#87ead8a6',7)
-   ctx.fillStyle='#abffea';ctx.beginPath();ctx.arc(...turn(x,y,-130),5,0,Math.PI*2);ctx.fill()
-  }
-  for(let i=-6;i<=6;i++){
-   const mid=turn(0,i*12,i*12)
-   line(turn(-240,i*12,i*12),mid,'#ffb678bf',2)
-   line(mid,turn(240,i*12+Math.cos(i)*20,i*12+Math.sin(i)*28),'#ffdf9a',2)
-  }
-  $('degrees').textContent=$('rotation').value+'°'
- }
- $('rotation').oninput=render
 })()
