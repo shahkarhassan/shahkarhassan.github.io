@@ -1,9 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Shahkar Ul Hassan, software engineer and AI master’s student at Northwestern Polytechnical University. Research in computational imaging and reliable software."><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="assets/style.css?v=projects2"><title>Voxel pigment fitting — Shahkar Ul Hassan</title></head><body id="top"><header><a href="index.html" class="brand"><img src="assets/mark.svg" alt="">Shahkar Ul Hassan</a><button class="btn" aria-expanded="false" aria-controls="navigation" id="menu">Menu</button><nav id="navigation"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="certifications.html">Certifications</a><a href="contact.html">Contact</a><a class="btn solid" href="contact.html#cv">CVs ↓</a></nav></header><main>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Shahkar Ul Hassan, software engineer and AI master’s student at Northwestern Polytechnical University. Research in computational imaging and reliable software."><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="assets/style.css?v=projects3"><title>Voxel pigment fitting — Shahkar Ul Hassan</title></head><body id="top"><header><a href="index.html" class="brand"><img src="assets/mark.svg" alt="">Shahkar Ul Hassan</a><button class="btn" aria-expanded="false" aria-controls="navigation" id="menu">Menu</button><nav id="navigation"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="certifications.html">Certifications</a><a href="contact.html">Contact</a><a class="btn solid" href="contact.html#cv">CVs ↓</a></nav></header><main>
 <section class="top">
 <div class="k"><a class="link" href="projects.html">← All projects</a> &nbsp; / &nbsp; Research</div>
 <h1>Voxel pigment fitting</h1>
 <p class="lead">How close can a translucent print get to a chosen colour if the printer has only two pigments? Try changing the thickness. The best mix changes with it.</p>
-<div class="buttons"><a class="btn" href="https://github.com/shahkarhassan/shahkarhassan.github.io/tree/main/projects/voxel-pigments">C++ and CUDA source ↗</a></div>
+<div class="buttons"><a class="btn" href="https://github.com/shahkarhassan/voxel-pigment-fitting-cuda">C++ and CUDA source ↗</a></div>
 </section>
 <section class="dark" aria-label="Pigment simulator">
 <div class="split">
@@ -26,7 +26,7 @@
 <p>The model uses the Beer–Lambert law to estimate how much red, green and blue light reaches the other side. With 15 layers, there are 16 possible counts of A, from zero to 15. The solver keeps the mix with the smallest squared error in linear RGB. In this simple model, swapping the order of the layers makes no difference.</p>
 <h2>Results on 6,144 simulated columns</h2>
 <p>The C++ solver reduced root mean square error from 0.2356 for a nearly even split to 0.1538 for the fitted mix. A separate Python script checked the chosen counts. The panels below show the target, the fitted image and the proportion of A in red and B in blue.</p>
-<img style="width:100%;margin-top:22px;border-radius:8px" src="projects/voxel-pigments/preview.png" alt="The fitted image darkens as thickness increases. The material map shifts from blue on the left to red on the right.">
+<img style="width:100%;margin-top:22px;border-radius:8px" src="assets/voxel-preview.png" alt="The fitted image darkens as thickness increases. The material map shifts from blue on the left to red on the right.">
 <h2>What this test covers</h2>
 <p>This AI-assisted exercise uses synthetic absorption values. It leaves out scattering, reflection and printer calibration. The browser runs a JavaScript version of the model. The CPU implementation passed its checks. The CUDA kernel assigns one thread per column and still needs testing on an NVIDIA GPU.</p>
 </section>
@@ -60,4 +60,4 @@
  byId('depth').oninput=draw;draw();
 })();
 </script>
-<footer><div class="row"><a href="mailto:shahkarhassan8@gmail.com">shahkarhassan8@gmail.com</a><div class="buttons"><a href="https://github.com/shahkarhassan">GitHub →</a><a href="https://www.linkedin.com/in/shahkarhassan">LinkedIn →</a><a href="#top">Back to top ↑</a></div></div></footer><script src="assets/site.js?v=projects2"></script></body></html>
+<footer><div class="row"><a href="mailto:shahkarhassan8@gmail.com">shahkarhassan8@gmail.com</a><div class="buttons"><a href="https://github.com/shahkarhassan">GitHub →</a><a href="https://www.linkedin.com/in/shahkarhassan">LinkedIn →</a><a href="#top">Back to top ↑</a></div></div></footer><script src="assets/site.js?v=projects3"></script></body></html>
