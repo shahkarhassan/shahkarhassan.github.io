@@ -38,3 +38,121 @@ const images=["assets/scan0.png", "assets/scan1.png", "assets/scan2.png", "asset
  theme(night)
  tone.onclick=()=>{night=!night;theme(night);try{localStorage.setItem('sh-tone',night?'night':'day')}catch{}}
 })()
+
+
+// A schematic of scattering through a reinforced cylinder. No measured data.
+;(()=>{
+ const root=document.documentElement, stage=document.querySelector('.profile-stage')
+ const make=(tag,name,parent)=>{
+   const el=document.createElement(tag)
+   el.className=name
+   parent.append(el)
+   return el
+ }
+ const bg=make('canvas','',document.body)
+ bg.id='tracks'
+ bg.setAttribute('aria-hidden','true')
+ let scan=false,angle,caption,art,buttons=[],x=.68,y=.45,frame=0
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ if(stage){
+   art=make('canvas','',stage)
+   art.id='instrument'
+   art.setAttribute('aria-hidden','true')
+   caption=make('span','scan-label',stage)
+   caption.textContent='MUON TRACKS  /  ILLUSTRATION'
+   angle=make('input','scan-angle',stage)
+   Object.assign(angle,{type:'range',min:0,max:360,value:35})
+   angle.setAttribute('aria-label','Rotate the illustrated concrete pillar in degrees')
+   angle.oninput=queue
+   caption.hidden=angle.hidden=true
+   const bar=make('div','lens',stage)
+   buttons=['Portrait','3D muon scan'].map((label,i)=>{
+     const b=make('button','',bar)
+     b.textContent=label
+     b.setAttribute('aria-pressed',String(!i))
+     b.onclick=()=>{
+       scan=!!i
+       stage.classList.toggle('scanning',scan)
+       caption.hidden=angle.hidden=!scan
+       buttons.forEach((v,j)=>v.setAttribute('aria-pressed',String(j===i)))
+       queue()
+     }
+     return b
+   })
+ }
+ function surface(el){
+   const w=el.clientWidth,h=el.clientHeight,d=Math.min(devicePixelRatio,2)
+   if(el.width!==Math.round(w*d)||el.height!==Math.round(h*d)){
+     el.width=Math.round(w*d);el.height=Math.round(h*d)
+   }
+   const c=el.getContext('2d')
+   c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h)
+   return c
+ }
+ function line(c,color,...points){
+   c.strokeStyle=color;c.beginPath()
+   points.forEach(([a,b])=>c.lineTo(a,b));c.stroke()
+ }
+ function dot(c,color,a,b,r){
+   c.fillStyle=color;c.beginPath();c.arc(a,b,r,0,Math.PI*2);c.fill()
+ }
+ function draw(){
+   frame=0
+   const c=surface(bg),w=bg.clientWidth,h=bg.clientHeight
+   const css=getComputedStyle(root),blue=css.getPropertyValue('--blue').trim(),green=css.getPropertyValue('--beam').trim()
+   const dx=(x-.5)*46,dy=(y-.5)*54
+   for(let j=0;j<h+42;j+=42)for(let i=0;i<w+42;i+=42)dot(c,blue+'24',i+dx*.15,j+dy*.15,1)
+   for(let i=0;i<19;i++){
+     const a=w*(.58+(i*7%19)/38)+dx,b=h*(i+.4)/19+dy
+     const m=Math.sin(i*23)*.55,col=i%3?blue:green
+     line(c,col+'25',[0,b-m*a],[a,b],[w,b+(w-a)*(m+.25*Math.cos(i))])
+     dot(c,col+'60',a,b,2.4)
+   }
+   if(!art||!art.clientWidth)return
+   const g=surface(art)
+   g.scale(art.clientWidth/400,art.clientHeight/400)
+   g.translate(200,scan?157:168)
+   if(!scan){
+     for(let i=0;i<144;i++){
+       const t=i*Math.PI/72,r=158
+       const p=v=>[v*Math.cos(t),v*Math.sin(t)]
+       line(g,blue+(i%6?'55':'aa'),p(r),p(r+(i%6?3:10)))
+     }
+     for(let i=0;i<3;i++){
+       const t=2.1*i+x*.6+y*.3
+       dot(g,i?blue:green,158*Math.cos(t),158*Math.sin(t),4)
+     }
+     return
+   }
+   g.scale(.84,.84)
+   const rot=angle.value*Math.PI/180
+   const project=(a,b,z)=>[(a*Math.cos(rot)-b*Math.sin(rot)),z+.32*(a*Math.sin(rot)+b*Math.cos(rot))]
+   const ring=(r,t,z)=>project(r*Math.cos(t),r*Math.sin(t),z)
+   for(let z=-92;z<=92;z+=8){
+     for(let i=0;i<96;i++){
+       const t=i*Math.PI/48
+       dot(g,Math.abs(z)<16&&Math.cos(t)>.965?'#ffba61':Math.sin(t+rot)>0?'#84caff99':'#659ad14a',...ring(92,t,z),1.2)
+     }
+   }
+   for(let i=0;i<8;i++){
+     const t=i*Math.PI/4
+     g.lineWidth=4
+     line(g,'#51daca88',ring(67,t,-92),ring(67,t,92))
+     dot(g,'#affff2',...ring(67,t,-92),3)
+   }
+   g.lineWidth=1.3
+   for(let i=-4;i<=4;i++){
+     const z=i*16,b=30*Math.sin(i*2)
+     line(g,'#f8bc6eb0',project(-205,b,z),project(24,b,z),project(205,b+i*6,z+i*5))
+     dot(g,'#ffde93',...project(24,b,z),2.5)
+   }
+ }
+ function queue(){if(!frame)frame=requestAnimationFrame(draw)}
+ addEventListener('pointermove',e=>{
+   if(reduce.matches||e.pointerType!=='mouse')return
+   x=e.clientX/innerWidth;y=e.clientY/innerHeight;queue()
+ },{passive:true})
+ addEventListener('resize',queue)
+ new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['data-tone']})
+ queue()
+})()
